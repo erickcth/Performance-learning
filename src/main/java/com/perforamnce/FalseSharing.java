@@ -35,7 +35,7 @@ public class FalseSharing {
                 }
                 latch.countDown();
             }
-        }.run();;
+        }.run();
         new Runnable(){
             @Override
             public void run() {
@@ -75,6 +75,7 @@ public class FalseSharing {
         }.run();
         latch.await();
     }
+
 
     static class SimpleStructure {
         long n;
