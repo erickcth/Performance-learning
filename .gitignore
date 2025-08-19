@@ -1,8 +1,11 @@
 .idea
 .settings
 .classpath
-out/
-target/
 .classpath
 .factorypath
 .project
+.gradle/
+gradle/
+build/
+out/
+target/

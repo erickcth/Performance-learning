@@ -1,8 +1,6 @@
 package com.perforamnce;
 
-import java.util.Random;
-
-public class Main {
+public class BinaryOperation {
 
     public static void main(String[] args) {
 
@@ -35,27 +33,27 @@ public class Main {
         System.out.println((h = 2147483647) ^ (h >>> 16));
 
 
-        // check hashmap indexing, size hash to be power of 2
-        Random random = new Random();
-        for (int i = 0; i < 10000; i++) {
-            hashmapIndexing(random.nextInt(Integer.MAX_VALUE), 16);
+        for (int i = 0; i < 1000; i++) {
+            hashmapKey(i);
         }
+        hashmapKey(Integer.MAX_VALUE);
+
 
     }
 
-    private static int hashmapIndexing(int hash, int size) {
+    /**
+     * This h >>> 16 is the hash() in HashMap
+     * @param value to be hash
+     * @return hashcode of value
+     */
+    private static int hashmapKey(int value) {
 //        System.out.println(Integer.toBinaryString(hash));
 //        System.out.println(Integer.toBinaryString(size - 1));
-        int answer = hash & (size - 1);
-        int remainder = hash % size;
-        if (answer != remainder) {
-            System.out.println("Calculating hash: " + hash + " size:" + size);
-            System.out.println("Remainder and hash and operation is not equal");
-        }
-        System.out.println("hash: " + Integer.toBinaryString(hash)
-                + " size:" + Integer.toBinaryString(size - 1)
-                + " , answer: " + Integer.toBinaryString(answer));
-        return answer;
+        int hash = value ^ value >>> 16;
+        System.out.println("value: " + value
+                + " hash:" + hash
+                + " , HashBinaryString: " + Integer.toBinaryString(hash));
+        return hash;
     }
 
 }
