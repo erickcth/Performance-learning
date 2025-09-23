@@ -9,7 +9,10 @@ import java.util.concurrent.TimeUnit;
  * // sysctl -a | grep cacheline
  * // hw.cachelinesize: 64
  * Each cache line has 64 byte in size
- *
+ * Result:
+ * Benchmark                                                        Mode  Cnt        Score        Error  Units
+ * FalseSharing.testFalseSharingPaddedPerformance  thrpt    5  3089287.443 ± 310112.589  ops/s
+ * FalseSharing.testFalseSharingPerformance        thrpt    5   206529.056 ±   2046.457  ops/s
  */
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(TimeUnit.SECONDS)

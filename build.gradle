@@ -5,6 +5,7 @@
 plugins {
     id 'java'
     id 'maven-publish'
+    id "me.champeau.jmh" version "0.7.3"
 }
 
 repositories {
@@ -17,11 +18,15 @@ repositories {
 dependencies {
     implementation 'io.netty:netty-all:4.1.24.Final'
     implementation 'org.openjdk.jol:jol-core:0.16'
-    implementation 'org.openjdk.jmh:jmh-core:1.23'
-    implementation 'org.openjdk.jmh:jmh-generator-annprocess:1.23'
-    implementation 'org.openjdk.jmh:jmh-java-benchmark-archetype:1.23'
+
+    implementation 'org.openjdk.jmh:jmh-core:1.36'
+    implementation 'org.openjdk.jmh:jmh-generator-annprocess:1.36'
+    implementation 'org.openjdk.jmh:jmh-java-benchmark-archetype:1.36'
+    // Resolve ERROR: Unable to find the resource: /META-INF/BenchmarkList
+    annotationProcessor "org.openjdk.jmh:jmh-generator-annprocess:1.36"
+
     implementation 'com.lmax:disruptor:3.3.6'
-    testImplementation 'junit:junit:4.11'
+    implementation 'junit:junit:4.11'
 }
 
 group = 'com.perforamnce'
@@ -29,6 +34,18 @@ version = '1.0-SNAPSHOT'
 description = 'Performance-learning'
 java.sourceCompatibility = JavaVersion.VERSION_1_8
 
+sourceSets {
+    main {
+        java {
+            exclude '**/jmh_generated/**'
+        }
+    }
+    test {
+        java {
+            exclude '**/jmh_generated/**'
+        }
+    }
+}
 publishing {
     publications {
         maven(MavenPublication) {
